@@ -100,14 +100,22 @@ export function NetworkGlobe() {
       id="network"
       ref={sectionRef}
       aria-labelledby="network-title"
-      className="relative border-t border-line bg-ink motion-safe:h-[300svh]"
+      className="relative border-t border-line bg-ink motion-safe:h-[220svh] lg:motion-safe:h-[300svh]"
     >
-      <div ref={stageRef} className="top-0 overflow-hidden motion-safe:sticky motion-safe:h-svh">
-        <div className="mx-auto grid h-full w-full max-w-[1500px] gap-8 px-5 pt-24 pb-10 md:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:pt-20">
-          <div className="relative z-10 flex flex-col">
+      <div
+        ref={stageRef}
+        className="top-0 motion-safe:sticky motion-safe:h-svh motion-safe:overflow-hidden"
+      >
+        {/* Column on mobile so the globe gets leftover height; side-by-side on lg. */}
+        <div className="mx-auto flex h-full min-h-0 w-full max-w-[1500px] flex-col gap-4 px-5 pt-[max(5.5rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] md:px-10 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-8 lg:pt-20 lg:pb-10">
+          <div className="relative z-10 shrink-0">
             <SectionHeading id="network-title" {...sections.network} />
 
-            <div data-leg-readout className="mono mt-10 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2" aria-live="polite">
+            <div
+              data-leg-readout
+              className="mono mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 lg:mt-10 lg:gap-x-6 lg:gap-y-2"
+              aria-live="polite"
+            >
               <span className="text-steel">Leg</span>
               <span className="text-paper">
                 {String(leg + 1).padStart(2, "0")} / {String(legs.length).padStart(2, "0")}
@@ -117,10 +125,15 @@ export function NetworkGlobe() {
                 {current.from.name} → {current.to.name}
               </span>
               <span className="text-steel">Distance</span>
-              <span className="text-paper">≈ {current.nm.toLocaleString("en-US")} NM great-circle</span>
+              <span className="text-paper">
+                ≈ {current.nm.toLocaleString("en-US")} NM great-circle
+              </span>
             </div>
 
-            <ol className="mt-8 hidden flex-wrap gap-x-5 gap-y-2 sm:flex" aria-label="Voyage stops">
+            <ol
+              className="mt-5 hidden flex-wrap gap-x-5 gap-y-2 lg:mt-8 lg:flex"
+              aria-label="Voyage stops"
+            >
               {voyage.map((id, i) => (
                 <li
                   key={id}
@@ -136,12 +149,14 @@ export function NetworkGlobe() {
             </ol>
           </div>
 
-          <div
-            data-globe-wrap
-            aria-hidden
-            className="relative mx-auto aspect-square w-full max-w-[min(100%,46svh)] lg:max-w-[min(100%,82svh)]"
-          >
-            {tier ? <GlobeScene motion={motion} tier={tier} active={active} /> : null}
+          <div className="flex min-h-0 flex-1 items-center justify-center lg:flex-none">
+            <div
+              data-globe-wrap
+              aria-hidden
+              className="relative aspect-square h-full max-h-[min(52svh,100%)] w-auto max-w-full lg:h-auto lg:max-h-none lg:w-full lg:max-w-[min(100%,82svh)]"
+            >
+              {tier ? <GlobeScene motion={motion} tier={tier} active={active} /> : null}
+            </div>
           </div>
         </div>
       </div>

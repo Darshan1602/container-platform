@@ -89,14 +89,17 @@ export function CargoBay() {
       aria-labelledby="cargo-title"
       className="relative border-t border-line bg-ink motion-safe:h-[280svh]"
     >
-      <div ref={stageRef} className="top-0 overflow-hidden motion-safe:sticky motion-safe:h-svh">
-        <div className="mx-auto grid h-full w-full max-w-[1500px] gap-8 px-5 pt-24 pb-10 md:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:pt-20">
-          <div className="relative z-10 flex flex-col">
+      <div
+        ref={stageRef}
+        className="top-0 motion-safe:sticky motion-safe:h-svh motion-safe:overflow-hidden"
+      >
+        <div className="mx-auto flex h-full min-h-0 w-full max-w-[1500px] flex-col gap-4 px-5 pt-[max(5.5rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] md:px-10 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-8 lg:pt-20 lg:pb-10">
+          <div className="relative z-10 shrink-0">
             <SectionHeading id="cargo-title" {...sections.cargo} />
 
             <div
               data-cargo-readout
-              className="mt-10 border border-line bg-deck/80 p-6 backdrop-blur-0"
+              className="mt-5 border border-line bg-deck/80 p-5 lg:mt-10 lg:p-6"
               aria-live="polite"
             >
               <p className="mono text-signal">{featured.code}</p>
@@ -104,7 +107,7 @@ export function CargoBay() {
               <p className="copy mt-3 max-w-sm">{featured.blurb}</p>
             </div>
 
-            <ol className="mt-8 flex flex-wrap gap-2" aria-label="Container types">
+            <ol className="mt-5 flex flex-wrap gap-2 lg:mt-8" aria-label="Container types">
               {cargoTypes.map((t, i) => (
                 <li key={t.id}>
                   <span
@@ -122,14 +125,16 @@ export function CargoBay() {
             </ol>
           </div>
 
-          <div
-            aria-hidden
-            className="relative mx-auto aspect-square w-full max-w-[min(100%,52svh)] lg:max-w-[min(100%,78svh)]"
-          >
-            <div aria-hidden className="grid-lines pointer-events-none absolute inset-0 opacity-30" />
-            {tier ? (
-              <ContainersScene motion={motion} tier={tier} active={active} />
-            ) : null}
+          <div className="flex min-h-0 flex-1 items-center justify-center lg:flex-none">
+            <div
+              aria-hidden
+              className="relative aspect-square h-full max-h-[min(48svh,100%)] w-auto max-w-full lg:h-auto lg:max-h-none lg:w-full lg:max-w-[min(100%,78svh)]"
+            >
+              <div aria-hidden className="grid-lines pointer-events-none absolute inset-0 opacity-30" />
+              {tier ? (
+                <ContainersScene motion={motion} tier={tier} active={active} />
+              ) : null}
+            </div>
           </div>
         </div>
       </div>
