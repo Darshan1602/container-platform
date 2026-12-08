@@ -32,7 +32,6 @@ export function MediaStrip() {
             key={shot.id}
             src={shot.src}
             alt={shot.alt}
-            credit={shot.credit}
             className="aspect-[4/5] bg-ink md:aspect-[3/4]"
             sizes="(max-width: 768px) 100vw, 33vw"
           />

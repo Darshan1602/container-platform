@@ -80,8 +80,7 @@ export function Hero() {
       }
 
       const tl = gsap.timeline({ defaults: { ease: "settle" } });
-      tl.from(q("[data-hero-eyebrow]"), { autoAlpha: 0, y: 14, duration: 0.8 }, 0.1)
-        .from(q("[data-hero-cta] > *"), { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.1 }, 1.3)
+      tl.from(q("[data-hero-cta] > *"), { autoAlpha: 0, y: 18, duration: 0.9, stagger: 0.1 }, 1.3)
         .from(q("[data-route-line]"), { drawSVG: "0%", duration: 2.6, ease: "tow" }, 0.6)
         .from(q("[data-hud] > div"), { autoAlpha: 0, x: 12, duration: 0.7, stagger: 0.08 }, 1.6)
         .from(q("[data-cue-text]"), { autoAlpha: 0, y: -6, duration: 0.8 }, 2.2);
@@ -239,9 +238,6 @@ export function Hero() {
           ref={contentRef}
           className="relative mx-auto flex h-full w-full max-w-[1500px] flex-col justify-end px-5 pb-14 pt-28 md:px-10 md:pb-20"
         >
-          <p data-hero-eyebrow className="eyebrow mb-6">
-            Global freight · Ocean · Air · Road
-          </p>
           <h1 ref={titleRef} data-split className="display title-hero max-w-[16ch]">
             {hero.headline}
           </h1>

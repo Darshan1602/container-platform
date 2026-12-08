@@ -83,7 +83,6 @@ export function AboutStats() {
         <RevealImage
           src={aboutImage.src}
           alt={aboutImage.alt}
-          credit={aboutImage.credit}
           className="aspect-[4/3] w-full lg:aspect-[5/4]"
           sizes="(max-width: 1024px) 100vw, 42vw"
         />

@@ -40,33 +40,29 @@ export const nav = [
 
 /**
  * Still photography — Unsplash License (https://unsplash.com/license).
- * Free to use commercially; photographer credit shown on the image.
+ * Free to use commercially. Credit lives in CREDITS.md / footer only.
  */
 export const media = [
   {
     id: "port-crane",
     src: "/images/port-crane.jpg",
     alt: "Gantry cranes over a container terminal at dusk",
-    credit: "Photo · Unsplash",
   },
   {
     id: "container-yard",
     src: "/images/container-yard.jpg",
     alt: "Stacked shipping containers in a terminal yard",
-    credit: "Photo · Unsplash",
   },
   {
     id: "cargo-ship",
     src: "/images/cargo-ship.jpg",
     alt: "Loaded container ship underway at sea",
-    credit: "Photo · Unsplash",
   },
 ] as const;
 
 export const aboutImage = {
   src: "/images/port-aerial.jpg",
   alt: "Aerial view of a busy container port",
-  credit: "Photo · Unsplash",
 } as const;
 
 export const services = [
